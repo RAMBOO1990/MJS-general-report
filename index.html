@@ -1123,6 +1123,37 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted-2);f
   height: 100%;
   display: block;
 }
+.health-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.health-hist-wrap {
+  height: auto;
+  min-height: 0;
+}
+#healthHistSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.health-bin-btn {
+  display: inline-block;
+  padding: 2px 9px;
+  margin-left: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.health-bin-btn.active {
+  border-color: var(--accent-2);
+  color: #fff;
+  background: rgba(124, 108, 255, .28);
+}
 .health-tooltip {
   position: absolute;
   background: rgba(10, 15, 33, 0.95);
@@ -1177,7 +1208,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted-2);f
 <footer>作者：R9 (贴吧@RAMBOO) / 原始数据：名将杀官网</footer>
 
 <!-- Modals Container -->
-<div id="healthModalBackdrop" class="modal-backdrop health-modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="平衡性健康度模态框" onclick="closeHealthModal()"><div class="modal-dialog health-modal-dialog" onclick="event.stopPropagation()"><div class="modal-inner-wrap"><button type="button" class="modal-close" onclick="closeHealthModal()" aria-label="关闭">&times;</button><div class="modal-header health-modal-header"><h3>武将平衡性分析</h3></div><div class="modal-body health-modal-body"><div class="health-sidebar"><div class="health-sidebar-title">数据期数</div><div class="health-sidebar-list modal-scroll" id="healthSidebarList"></div></div><div class="health-main-content modal-scroll"><div class="health-main-title-row"><h4 id="healthPeriodTitle">请选择数据期</h4><div class="health-main-meta" id="healthPeriodMeta"></div></div><div class="health-board-summary-grid" id="healthBoardSummaryGrid"></div><div class="health-chart-panel"><div class="health-chart-header"><h5 id="healthChartTitle">胜率分布与均衡区</h5><div class="health-chart-legend" id="healthChartLegend"></div></div><div class="health-chart-canvas-wrap" id="healthChartWrap"><svg id="healthSvgChart" viewBox="0 0 800 360"></svg><div id="healthChartTooltip" class="health-tooltip" hidden></div></div></div></div></div></div></div></div>
+<div id="healthModalBackdrop" class="modal-backdrop health-modal-backdrop" hidden role="dialog" aria-modal="true" aria-label="平衡性健康度模态框" onclick="closeHealthModal()"><div class="modal-dialog health-modal-dialog" onclick="event.stopPropagation()"><div class="modal-inner-wrap"><button type="button" class="modal-close" onclick="closeHealthModal()" aria-label="关闭">&times;</button><div class="modal-header health-modal-header"><h3>武将平衡性分析</h3></div><div class="modal-body health-modal-body"><div class="health-sidebar"><div class="health-sidebar-title">数据期数</div><div class="health-sidebar-list modal-scroll" id="healthSidebarList"></div></div><div class="health-main-content modal-scroll"><div class="health-main-title-row"><h4 id="healthPeriodTitle">请选择数据期</h4><div class="health-main-meta" id="healthPeriodMeta"></div></div><div class="health-board-summary-grid" id="healthBoardSummaryGrid"></div><p class="health-note" id="healthFitNote" hidden>说明：兵临城下模式，官方会隐藏胜率低于 30% 的武将，仅保留名次。我们按榜单公开的「胜率-名次」散点拟合指数衰减曲线，对被隐藏的尾部武将外推估算胜率；图中虚线部分为估算值。</p><div class="health-chart-panel"><div class="health-chart-header"><h5 id="healthChartTitle">胜率分布与均衡区</h5><div class="health-chart-legend" id="healthChartLegend"></div></div><div class="health-chart-canvas-wrap" id="healthChartWrap"><svg id="healthSvgChart" viewBox="0 0 800 360"></svg><div id="healthChartTooltip" class="health-tooltip" hidden></div></div></div><div class="health-chart-panel"><div class="health-chart-header"><h5 id="healthHistTitle">胜率分布</h5><div class="health-chart-legend" id="healthHistLegend"></div></div><div class="health-chart-canvas-wrap health-hist-wrap"><svg id="healthHistSvg" viewBox="0 0 800 260"></svg></div></div></div></div></div></div></div>
 <div id="modalContainer">
 <div class="modal-backdrop" id="modal_王羲之" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle_王羲之" data-history='{&quot;1::胜率榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.7032, &quot;rateStr&quot;: &quot;70.32%&quot;, &quot;rank&quot;: 1.0, &quot;rankStr&quot;: &quot;#1&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.7112, &quot;rateStr&quot;: &quot;71.12%&quot;, &quot;rank&quot;: 1.0, &quot;rankStr&quot;: &quot;#1&quot;}], &quot;1::出场榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 200.0, &quot;rankStr&quot;: &quot;#200&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 203.0, &quot;rankStr&quot;: &quot;#203&quot;}], &quot;2::胜率榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.5043, &quot;rateStr&quot;: &quot;50.43%&quot;, &quot;rank&quot;: 44.0, &quot;rankStr&quot;: &quot;#44&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.5028, &quot;rateStr&quot;: &quot;50.28%&quot;, &quot;rank&quot;: 47.0, &quot;rankStr&quot;: &quot;#47&quot;}], &quot;2::出场榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 28.0, &quot;rankStr&quot;: &quot;#28&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 39.0, &quot;rankStr&quot;: &quot;#39&quot;}], &quot;3::胜率榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.7065, &quot;rateStr&quot;: &quot;70.65%&quot;, &quot;rank&quot;: 1.0, &quot;rankStr&quot;: &quot;#1&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.681, &quot;rateStr&quot;: &quot;68.10%&quot;, &quot;rank&quot;: 1.0, &quot;rankStr&quot;: &quot;#1&quot;}], &quot;3::出场榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 37.0, &quot;rankStr&quot;: &quot;#37&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 53.0, &quot;rankStr&quot;: &quot;#53&quot;}], &quot;4::胜率榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.5326, &quot;rateStr&quot;: &quot;53.26%&quot;, &quot;rank&quot;: 22.0, &quot;rankStr&quot;: &quot;#22&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.5242, &quot;rateStr&quot;: &quot;52.42%&quot;, &quot;rank&quot;: 25.0, &quot;rankStr&quot;: &quot;#25&quot;}], &quot;4::出场榜&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 35.0, &quot;rankStr&quot;: &quot;#35&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 44.0, &quot;rankStr&quot;: &quot;#44&quot;}], &quot;5::城主胜率&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.7004, &quot;rateStr&quot;: &quot;70.04%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.7033, &quot;rateStr&quot;: &quot;70.33%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}], &quot;5::联军胜率&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.5628, &quot;rateStr&quot;: &quot;56.28%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.561, &quot;rateStr&quot;: &quot;56.10%&quot;, &quot;rank&quot;: 5.0, &quot;rankStr&quot;: &quot;#5&quot;}], &quot;6::城主胜率&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.7136, &quot;rateStr&quot;: &quot;71.36%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.6825, &quot;rateStr&quot;: &quot;68.25%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}], &quot;6::联军胜率&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.5844, &quot;rateStr&quot;: &quot;58.44%&quot;, &quot;rank&quot;: 2.0, &quot;rankStr&quot;: &quot;#2&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.5762, &quot;rateStr&quot;: &quot;57.62%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}], &quot;7::城主胜率&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.7029, &quot;rateStr&quot;: &quot;70.29%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.7131, &quot;rateStr&quot;: &quot;71.31%&quot;, &quot;rank&quot;: 3.0, &quot;rankStr&quot;: &quot;#3&quot;}], &quot;7::联军胜率&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: 0.5676, &quot;rateStr&quot;: &quot;56.76%&quot;, &quot;rank&quot;: 2.0, &quot;rankStr&quot;: &quot;#2&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: 0.6063, &quot;rateStr&quot;: &quot;60.63%&quot;, &quot;rank&quot;: 1.0, &quot;rankStr&quot;: &quot;#1&quot;}], &quot;8::武将放逐率&quot;: [{&quot;period&quot;: 1, &quot;data_period&quot;: &quot;1&quot;, &quot;periodName&quot;: &quot;2026.11.19-2026.12.02&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 79.0, &quot;rankStr&quot;: &quot;#79&quot;}, {&quot;period&quot;: 2, &quot;data_period&quot;: &quot;2&quot;, &quot;periodName&quot;: &quot;2026.12.03-2026.12.15&quot;, &quot;rate&quot;: null, &quot;rateStr&quot;: &quot;&quot;, &quot;rank&quot;: 84.0, &quot;rankStr&quot;: &quot;#84&quot;}]}'><div class="modal-dialog" onclick="event.stopPropagation()"><div class="modal-hero-bg" aria-hidden="true"><img src="https://siteres.ztgame.com/s4/mjs/images/activity/2026-10/GsSP1oZMgHlQmWQcjf0QoRuFGDMWE2cGJ16bLAdY.png" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="modal-inner-wrap"><button type="button" class="modal-close" onclick="closeModal()" aria-label="关闭">&times;</button><div class="modal-header"><div class="modal-title-wrap"><h2 id="modalTitle_王羲之" class="modal-name">王羲之</h2><div class="tags"><span class="dynasty-badge">东晋</span><span class="stat-badge">手牌 5</span><span class="stat-badge">血量 4</span></div><div class="modal-comp-banner"><span style="color:var(--gold);font-weight:800">综合</span><div class="modal-comp-items"><span class="modal-comp-item" title="平均胜率法：对缺失/隐藏胜率拟合插补后，取各模式胜率的平均值。">平均胜率 <strong class="rank-tier-1">#2</strong> <small>51.74%</small><span class="delta-badge delta-flat" title="上期 #2 → 本期 #2">排名 持平</span></span><span class="modal-comp-item" title="Borda计数法：按各榜单名次积分求和，只看相对名次，抗异常值。">Borda <strong class="rank-tier-1">#8</strong> <small>2398</small><span class="delta-badge delta-up-1" title="上期 #9 → 本期 #8">排名 ↑1</span></span><span class="modal-comp-item" title="Min-Max评分法：将各模式胜率归一化到 0~1 后加权汇总为综合评分。">Min-Max <strong class="rank-tier-1">#2</strong> <small>0.6108</small><span class="delta-badge delta-flat" title="上期 #2 → 本期 #2">排名 持平</span></span><span class="modal-comp-item" title="PCA主成分法：通过主成分分析提取多维胜率的第一主成分作为综合得分。">PCA <strong class="rank-tier-1">#2</strong> <small>7.3998</small><span class="delta-badge delta-flat" title="上期 #2 → 本期 #2">排名 持平</span></span></div></div></div><div class="modal-tabs-bar" role="tablist"><button type="button" class="modal-tab-btn active" role="tab" aria-selected="true" onclick="switchModalTab('王羲之', 'stats')">胜率</button><button type="button" class="modal-tab-btn" role="tab" aria-selected="false" onclick="switchModalTab('王羲之', 'skills')">技能</button></div></div><div class="modal-body"><div class="modal-tab-pane" id="tabStats_王羲之"><div class="modal-content-grid"><div class="modal-modes-grid modal-scroll"><div class="mode-block"><div class="mode-head"><span class="mode-name">巅峰楚汉(2v2)</span><span class="mode-id">M1</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="1" data-mode-name="巅峰楚汉(2v2)" data-board="胜率榜" onclick="selectBoard(this)"><div class="board-chip-title">胜率榜</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#1</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">71.12%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-flat">排名 持平</span><span class="delta-badge delta-up-2">胜率 ↑0.80%</span></div><div class="board-submeta">上期：排名 #1 · 胜率 70.32%</div></div><div class="board-chip clickable" data-general="王羲之" data-mode="1" data-mode-name="巅峰楚汉(2v2)" data-board="出场榜" onclick="selectBoard(this)"><div class="board-chip-title">出场榜</div><div class="board-stats-row single"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-10">#203</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-2">排名 ↓3</span></div><div class="board-submeta">上期：排名 #200</div></div></div></div><div class="mode-block"><div class="mode-head"><span class="mode-name">巅峰身份</span><span class="mode-id">M2</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="2" data-mode-name="巅峰身份" data-board="胜率榜" onclick="selectBoard(this)"><div class="board-chip-title">胜率榜</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-3">#47</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-3">50.28%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-2">排名 ↓3</span><span class="delta-badge delta-down-1">胜率 ↓0.15%</span></div><div class="board-submeta">上期：排名 #44 · 胜率 50.43%</div></div><div class="board-chip clickable" data-general="王羲之" data-mode="2" data-mode-name="巅峰身份" data-board="出场榜" onclick="selectBoard(this)"><div class="board-chip-title">出场榜</div><div class="board-stats-row single"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-2">#39</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-3">排名 ↓11</span></div><div class="board-submeta">上期：排名 #28</div></div></div></div><div class="mode-block"><div class="mode-head"><span class="mode-name">楚汉争霸(2v2)</span><span class="mode-id">M3</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="3" data-mode-name="楚汉争霸(2v2)" data-board="胜率榜" onclick="selectBoard(this)"><div class="board-chip-title">胜率榜</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#1</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">68.10%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-flat">排名 持平</span><span class="delta-badge delta-down-4">胜率 ↓2.55%</span></div><div class="board-submeta">上期：排名 #1 · 胜率 70.65%</div></div><div class="board-chip clickable" data-general="王羲之" data-mode="3" data-mode-name="楚汉争霸(2v2)" data-board="出场榜" onclick="selectBoard(this)"><div class="board-chip-title">出场榜</div><div class="board-stats-row single"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-3">#53</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-4">排名 ↓16</span></div><div class="board-submeta">上期：排名 #37</div></div></div></div><div class="mode-block"><div class="mode-head"><span class="mode-name">八人身份</span><span class="mode-id">M4</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="4" data-mode-name="八人身份" data-board="胜率榜" onclick="selectBoard(this)"><div class="board-chip-title">胜率榜</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-2">#25</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-2">52.42%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-2">排名 ↓3</span><span class="delta-badge delta-down-2">胜率 ↓0.84%</span></div><div class="board-submeta">上期：排名 #22 · 胜率 53.26%</div></div><div class="board-chip clickable" data-general="王羲之" data-mode="4" data-mode-name="八人身份" data-board="出场榜" onclick="selectBoard(this)"><div class="board-chip-title">出场榜</div><div class="board-stats-row single"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-3">#44</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-3">排名 ↓9</span></div><div class="board-submeta">上期：排名 #35</div></div></div></div><div class="mode-block"><div class="mode-head"><span class="mode-name">兵临城下-荆州</span><span class="mode-id">M5</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="5" data-mode-name="兵临城下-荆州" data-board="城主胜率" onclick="selectBoard(this)"><div class="board-chip-title">城主胜率</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#3</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">70.33%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-flat">排名 持平</span><span class="delta-badge delta-up-1">胜率 ↑0.29%</span></div><div class="board-submeta">上期：排名 #3 · 胜率 70.04%</div></div><div class="board-chip clickable" data-general="王羲之" data-mode="5" data-mode-name="兵临城下-荆州" data-board="联军胜率" onclick="selectBoard(this)"><div class="board-chip-title">联军胜率</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#5</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">56.10%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-1">排名 ↓2</span><span class="delta-badge delta-down-1">胜率 ↓0.18%</span></div><div class="board-submeta">上期：排名 #3 · 胜率 56.28%</div></div></div></div><div class="mode-block"><div class="mode-head"><span class="mode-name">兵临城下-徐州</span><span class="mode-id">M6</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="6" data-mode-name="兵临城下-徐州" data-board="城主胜率" onclick="selectBoard(this)"><div class="board-chip-title">城主胜率</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#3</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">68.25%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-flat">排名 持平</span><span class="delta-badge delta-down-4">胜率 ↓3.11%</span></div><div class="board-submeta">上期：排名 #3 · 胜率 71.36%</div></div><div class="board-chip clickable" data-general="王羲之" data-mode="6" data-mode-name="兵临城下-徐州" data-board="联军胜率" onclick="selectBoard(this)"><div class="board-chip-title">联军胜率</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#3</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">57.62%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-1">排名 ↓1</span><span class="delta-badge delta-down-2">胜率 ↓0.82%</span></div><div class="board-submeta">上期：排名 #2 · 胜率 58.44%</div></div></div></div><div class="mode-block"><div class="mode-head"><span class="mode-name">兵临城下-巨鹿</span><span class="mode-id">M7</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="7" data-mode-name="兵临城下-巨鹿" data-board="城主胜率" onclick="selectBoard(this)"><div class="board-chip-title">城主胜率</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#3</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">71.31%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-flat">排名 持平</span><span class="delta-badge delta-up-3">胜率 ↑1.02%</span></div><div class="board-submeta">上期：排名 #3 · 胜率 70.29%</div></div><div class="board-chip clickable" data-general="王羲之" data-mode="7" data-mode-name="兵临城下-巨鹿" data-board="联军胜率" onclick="selectBoard(this)"><div class="board-chip-title">联军胜率</div><div class="board-stats-row"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-1">#1</div></div><div class="stat-box"><span class="stat-lbl">胜率</span><div class="stat-num board-rate rank-tier-1">60.63%</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-up-1">排名 ↑1</span><span class="delta-badge delta-up-4">胜率 ↑3.87%</span></div><div class="board-submeta">上期：排名 #2 · 胜率 56.76%</div></div></div></div><div class="mode-block"><div class="mode-head"><span class="mode-name">武将放逐</span><span class="mode-id">M8</span></div><div class="board-list"><div class="board-chip clickable" data-general="王羲之" data-mode="8" data-mode-name="武将放逐" data-board="武将放逐率" onclick="selectBoard(this)"><div class="board-chip-title">武将放逐率</div><div class="board-stats-row single"><div class="stat-box"><span class="stat-lbl">排名</span><div class="stat-num board-rank rank-tier-5">#84</div></div></div><div class="board-chip-footer"><span class="delta-badge delta-down-2">排名 ↓5</span></div><div class="board-submeta">上期：排名 #79</div></div></div></div></div><div class="trend-panel" id="trendPanel_王羲之" hidden><div class="trend-panel-header"><div class="trend-panel-title-group"><h4 id="trendTitle_王羲之" class="trend-panel-title">榜单趋势</h4><p id="trendSub_王羲之" class="trend-panel-sub"></p></div><button type="button" class="trend-close-btn" onclick="closeTrendPanel('王羲之')" title="收起趋势">&times;</button></div><div class="trend-panel-body modal-scroll" id="trendBody_王羲之"></div></div></div></div><div class="modal-tab-pane" id="tabSkills_王羲之" hidden><div class="skill-tab-body modal-scroll"><div class="skill-detail-card"><div class="skill-card-header"><h4 class="skill-detail-name">兰亭集序</h4><button type="button" class="skill-lore-mini-btn" onclick="toggleSkillLore(this)" title="技能改动与设计说明"><span class="lore-arrow" aria-hidden="true"></span></button></div><div class="skill-primary-block"><div class="skill-sub-title">【技能描述】</div><p class="skill-desc-prominent">限定，当其他角色打出牌时，你增加此牌对应“笔画”，直到你的下个回合开始。</p></div><div class="skill-settle-block"><div class="skill-sub-title">【结算详情】</div><p class="skill-text">笔画没有上限。</p></div><div class="skill-lore-drop" hidden><div class="skill-lore-content"><div class="skill-sub-block"><h5 class="skill-sub-title">【技能典故】</h5><p class="skill-text-faded">尝与同志宴集于会稽山阴之兰亭，羲之自为之序以申其志。——《晋书》</p></div><div class="skill-sub-block"><h5 class="skill-sub-title">【设计思路】</h5><p class="skill-text-faded">兰亭席间，每个人的笔下都有不同的风致。将这些笔墨意趣暂留心中，待自己提笔时，也带着满座风流。</p></div></div></div></div><div class="skill-detail-card"><div class="skill-card-header"><h4 class="skill-detail-name">墨池学书</h4><button type="button" class="skill-lore-mini-btn" onclick="toggleSkillLore(this)" title="技能改动与设计说明"><span class="lore-arrow" aria-hidden="true"></span></button></div><div class="skill-primary-block"><div class="skill-sub-title">【技能描述】</div><p class="skill-desc-prominent">每回合每种类型的牌限1次，当你打出牌时，你增加此牌的“笔画”，并可以将此牌转化为士族牌。出牌阶段，你可以消耗对应“笔画”，增强你的1张牌；或者查看士族牌堆顶的3张牌，然后消耗对应“笔画”，获得其中1张牌，否则此技能无效直到回合结束。</p></div><div class="skill-settle-block"><div class="skill-sub-title">【结算详情】</div><p class="skill-text">1.每张牌对应的“笔画”为牌名上的笔画数量。
 2.计算牌名笔画数时，行动牌按照全称计算(月饼们视为蟠桃)。
@@ -2002,7 +2033,7 @@ var TOTAL_GENERALS = 207;
     var metaEl = document.getElementById('healthPeriodMeta');
     var gridEl = document.getElementById('healthBoardSummaryGrid');
     if (titleEl) titleEl.textContent = '数据期: ' + p.display_label;
-    if (metaEl) metaEl.textContent = p.period_name ? ('日期区间: ' + p.period_name) : '';
+    if (metaEl) metaEl.textContent = p.period_name ? ('统计范围: ' + p.period_name) : '';
     if (gridEl) {
       var cardsHtml = '';
       p.boards.forEach(function(b) {
@@ -2029,6 +2060,11 @@ var TOTAL_GENERALS = 207;
       });
       gridEl.innerHTML = cardsHtml;
     }
+    var noteEl = document.getElementById('healthFitNote');
+    if (noteEl) {
+      var modeId = String(activeHealthBoardKey || '').split('::')[0];
+      noteEl.hidden = ['5', '6', '7'].indexOf(modeId) === -1;
+    }
     renderHealthChart(p);
   }
 
@@ -2045,6 +2081,7 @@ var TOTAL_GENERALS = 207;
     var svgH = Math.max(220, Math.round(svgRect.height || svg.clientHeight || 360));
     svg.setAttribute('viewBox', '0 0 ' + svgW + ' ' + svgH);
     var series = activeBoard.series || [];
+    renderHealthHistogram(p);
     if (series.length === 0) {
       if (legendEl) legendEl.innerHTML = '';
       svg.innerHTML = '<text x="' + (svgW / 2) + '" y="' + (svgH / 2) + '" text-anchor="middle" fill="var(--muted)" font-size="13">暂无胜率分布数据</text>';
@@ -2143,7 +2180,7 @@ var TOTAL_GENERALS = 207;
       legendHtml += '<div class="health-legend-item" style="cursor:default"><span class="health-legend-band band-weak"></span>弱势区 &lt;' +
                     bandLow.toFixed(1) + '%' + weakPct + '</div>';
     }
-    legendHtml += '<div class="health-legend-item" style="cursor:default"><span class="health-legend-line"></span>实线：可见胜率</div>';
+    legendHtml += '<div class="health-legend-item" style="cursor:default"><span class="health-legend-line"></span>实线：公开胜率</div>';
     if (series.some(function(pt) { return pt.imputed; })) {
       legendHtml += '<div class="health-legend-item" style="cursor:default"><span class="health-legend-dashed"></span>虚线：拟合估算</div>';
     }
@@ -2189,6 +2226,136 @@ var TOTAL_GENERALS = 207;
     if (legendEl) legendEl.innerHTML = legendHtml;
     svg.innerHTML = bandSvg + gridSvg + pathsSvg + pointsSvg;
   }
+
+  function renderHealthHistogram(p) {
+    var svg = document.getElementById('healthHistSvg');
+    var titleEl = document.getElementById('healthHistTitle');
+    var legendEl = document.getElementById('healthHistLegend');
+    if (!svg || !p || !p.boards || p.boards.length === 0) return;
+    var activeBoard = p.boards.find(function(b) { return b.key === activeHealthBoardKey; }) || p.boards[0];
+    if (titleEl) titleEl.textContent = activeBoard.display_name + ' · 胜率分布直方图';
+    var svgRect = svg.getBoundingClientRect();
+    var svgW = Math.max(320, Math.round(svgRect.width || svg.clientWidth || 800));
+    var svgH = 260;
+    svg.setAttribute('viewBox', '0 0 ' + svgW + ' ' + svgH);
+    var pts = activeBoard.series || [];
+    var visRates = pts.filter(function(pt) { return !pt.imputed; })
+      .map(function(pt) { return Number(pt.rate); }).filter(function(v) { return isFinite(v); });
+    var impRates = pts.filter(function(pt) { return pt.imputed; })
+      .map(function(pt) { return Number(pt.rate); }).filter(function(v) { return isFinite(v); });
+    var rates = visRates.concat(impRates);
+    if (rates.length === 0) {
+      if (legendEl) legendEl.innerHTML = '';
+      svg.innerHTML = '<text x="' + (svgW / 2) + '" y="' + (svgH / 2) + '" text-anchor="middle" fill="var(--muted)" font-size="13">暂无胜率数据</text>';
+      return;
+    }
+    var median = Number(activeBoard.median);
+    var mad = Number(activeBoard.mad);
+    var hasBand = typeof activeBoard.median === 'number' && typeof activeBoard.mad === 'number' && isFinite(median) && isFinite(mad) && mad >= 0;
+    var bandLow = hasBand ? median - mad : null;
+    var bandHigh = hasBand ? median + mad : null;
+
+    var binW = healthHistBinW;
+    var lo = Math.floor(Math.min.apply(null, rates) / binW) * binW;
+    var hi = Math.ceil(Math.max.apply(null, rates) / binW) * binW;
+    if (hi <= lo) hi = lo + binW;
+    var bins = [];
+    for (var v = lo; v < hi; v += binW) {
+      bins.push({ start: v, end: v + binW, vis: 0, imp: 0 });
+    }
+    function idxOf(r) { return Math.min(bins.length - 1, Math.max(0, Math.floor((r - lo) / binW))); }
+    visRates.forEach(function(r) { bins[idxOf(r)].vis += 1; });
+    impRates.forEach(function(r) { bins[idxOf(r)].imp += 1; });
+    var maxCount = 0;
+    bins.forEach(function(b) { maxCount = Math.max(maxCount, b.vis, b.imp); });
+
+    var padL = 50, padR = 20, padT = 24, padB = 40;
+    var plotW = svgW - padL - padR;
+    var plotH = svgH - padT - padB;
+    var yStep = Math.max(1, Math.ceil(maxCount / 4));
+    var yMax = Math.ceil(maxCount / yStep) * yStep;
+    function scaleX(val) { return padL + ((val - lo) / (hi - lo)) * plotW; }
+    function scaleY(cnt) { return padT + plotH - (cnt / yMax) * plotH; }
+    function binColor(mid) {
+      if (!hasBand) return '#7c6cff';
+      if (mid > bandHigh) return '#3ee6a4';
+      if (mid < bandLow) return '#f87171';
+      return '#ffd166';
+    }
+
+    var svgParts = '';
+    var nSeg = Math.max(1, Math.round(yMax / yStep));
+    for (var i = 0; i <= nSeg; i++) {
+      var cVal = yStep * i;
+      var yPos = scaleY(cVal);
+      svgParts += '<line x1="' + padL + '" y1="' + yPos + '" x2="' + (svgW - padR) + '" y2="' + yPos + '" stroke="rgba(148,170,255,0.1)" stroke-dasharray="4,4" />';
+      svgParts += '<text x="' + (padL - 8) + '" y="' + (yPos + 4) + '" fill="var(--muted-2)" font-size="10" text-anchor="end">' + cVal + '</text>';
+    }
+
+    var nBins = bins.length;
+    var barW = plotW * binW / (hi - lo);
+    var labelEvery = Math.max(1, Math.ceil(44 / barW));
+    bins.forEach(function(b, bi) {
+      var xPos = scaleX(b.start);
+      svgParts += '<line x1="' + xPos + '" y1="' + (padT + plotH) + '" x2="' + xPos + '" y2="' + (padT + plotH + 4) + '" stroke="rgba(148,170,255,0.3)" />';
+      if (bi % labelEvery === 0 || bi === nBins - 1) {
+        svgParts += '<text x="' + xPos + '" y="' + (padT + plotH + 16) + '" fill="var(--muted-2)" font-size="10" text-anchor="middle">' + b.start + '%</text>';
+      }
+      var mid = (b.start + b.end) / 2;
+      var slotW = Math.max(2, barW - 3);
+      var visY = b.vis > 0 ? scaleY(b.vis) : 0;
+      var impY = b.imp > 0 ? scaleY(b.imp) : 0;
+      if (b.vis > 0 && b.imp > 0) {
+        var halfW = Math.max(1.5, (slotW - 1) / 2);
+        var visX = xPos + 1.5;
+        var impX = visX + halfW + 1;
+        svgParts += '<rect x="' + visX + '" y="' + visY + '" width="' + halfW + '" height="' + (padT + plotH - visY) + '" rx="2" fill="' + binColor(mid) + '" opacity="0.85">' +
+                    '<title>' + b.start + '%~' + b.end + '%：公开 ' + b.vis + ' 名</title></rect>';
+        svgParts += '<rect x="' + impX + '" y="' + impY + '" width="' + halfW + '" height="' + (padT + plotH - impY) + '" rx="2" fill="rgba(10,15,33,0.3)" stroke="' + binColor(mid) + '" stroke-width="1.3" stroke-dasharray="3,2">' +
+                    '<title>' + b.start + '%~' + b.end + '%：拟合估算 ' + b.imp + ' 名</title></rect>';
+      } else {
+        var barY = b.vis > 0 ? visY : impY;
+        if (b.vis > 0) {
+          svgParts += '<rect x="' + (xPos + 1.5) + '" y="' + barY + '" width="' + slotW + '" height="' + (padT + plotH - barY) + '" rx="3" fill="' + binColor(mid) + '" opacity="0.85">' +
+                      '<title>' + b.start + '%~' + b.end + '%：公开 ' + b.vis + ' 名</title></rect>';
+        } else {
+          svgParts += '<rect x="' + (xPos + 1.5) + '" y="' + barY + '" width="' + slotW + '" height="' + (padT + plotH - barY) + '" rx="3" fill="rgba(10,15,33,0.3)" stroke="' + binColor(mid) + '" stroke-width="1.3" stroke-dasharray="3,2">' +
+                      '<title>' + b.start + '%~' + b.end + '%：拟合估算 ' + b.imp + ' 名</title></rect>';
+        }
+      }
+    });
+    if (lo <= 30 && 30 <= hi) {
+      var x30 = scaleX(30);
+      svgParts += '<line x1="' + x30 + '" y1="' + padT + '" x2="' + x30 + '" y2="' + (padT + plotH) + '" stroke="rgba(255,255,255,0.4)" stroke-dasharray="5,4" />';
+      svgParts += '<text x="' + x30 + '" y="' + (padT - 6) + '" fill="var(--muted)" font-size="10" text-anchor="middle">隐藏阈值 30%</text>';
+    }
+    var lastX = scaleX(hi);
+    svgParts += '<line x1="' + lastX + '" y1="' + (padT + plotH) + '" x2="' + lastX + '" y2="' + (padT + plotH + 4) + '" stroke="rgba(148,170,255,0.3)" />';
+    if ((nBins - 1) % labelEvery !== 0) {
+      svgParts += '<text x="' + lastX + '" y="' + (padT + plotH + 16) + '" fill="var(--muted-2)" font-size="10" text-anchor="middle">' + hi + '%</text>';
+    }
+    svgParts += '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (svgW - padR) + '" y2="' + (padT + plotH) + '" stroke="rgba(148,170,255,0.25)" />';
+
+    var binBtns = healthHistBinOptions.map(function(w) {
+      return '<span class="health-bin-btn' + (w === binW ? ' active' : '') + '" onclick="setHealthBinW(' + w + ')">' + w + '%</span>';
+    }).join('');
+    var legendHtml = '<div class="health-legend-item" style="cursor:default">箱宽' + binBtns + '</div>';
+    legendHtml += '<div class="health-legend-item" style="cursor:default">实心：公开 ' + visRates.length + ' 名 · 虚框：拟合估算 ' + impRates.length + ' 名</div>';
+    if (hasBand) {
+      legendHtml += '<div class="health-legend-item" style="cursor:default">柱色：红=弱势区 · 黄=均衡区 · 绿=强势区</div>';
+    }
+    if (legendEl) legendEl.innerHTML = legendHtml;
+    svg.innerHTML = svgParts;
+  }
+
+  var healthHistBinW = 5;
+  var healthHistBinOptions = [2.5, 5, 10];
+  window.setHealthBinW = function(w) {
+    healthHistBinW = Number(w) || 5;
+    if (!HEALTH_DATA || !HEALTH_DATA.periods) return;
+    var p = HEALTH_DATA.periods.find(function(item) { return String(item.data_period) === currentHealthPeriodDp; });
+    if (p) renderHealthHistogram(p);
+  };
 
   window.showHealthTooltip = function(evt, boardName, rank, name, rate, isImputed) {
     var tip = document.getElementById('healthChartTooltip');
