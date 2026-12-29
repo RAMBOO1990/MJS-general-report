@@ -306,7 +306,7 @@ position:absolute;left:12px;top:12px;z-index:3;
   -webkit-mask-image:linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0.35) 100%);
 }
 .modal-content-grid{
-  display:grid;grid-template-columns:1fr;gap:16px;height:100%;min-height:0;overflow:hidden;
+  display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr);gap:16px;height:100%;min-height:0;overflow:hidden;
   padding:18px 24px;
   transition:grid-template-columns .25s ease;
   position:relative;z-index:2;
@@ -381,17 +381,32 @@ position:absolute;left:12px;top:12px;z-index:3;
   text-align:left;cursor:pointer;min-width:0;
 }
 .card-board-btn::after{content:"›";color:var(--muted-2);font-size:14px;line-height:1}
-.modal-modes-details{min-width:0}
+.modal-modes-details{min-width:0;display:flex;flex-direction:column;min-height:0}
+/* Chromium 把 <details> 的非 summary 子元素包进 ::details-content 匿名盒（display:block、
+   高度随内容），会截断上面的 flex 链导致列表无法滚动；把它纳入链路并作为滚动容器。
+   旧引擎无该伪元素时此规则被忽略，由下一行的直接子级规则兜底。 */
+.modal-modes-details::details-content{display:block;flex:1 1 auto;min-height:0;overflow-y:auto}
+.modal-modes-details::details-content::-webkit-scrollbar{width:6px;height:6px}
+.modal-modes-details::details-content::-webkit-scrollbar-thumb{background:rgba(124,108,255,.42);border-radius:999px}
+.modal-modes-details::details-content::-webkit-scrollbar-track{background:transparent}
+/* 滚动条贴齐外框（与技能 tab / 数据分析面板一致）：让滚动容器越过大盒的右内边距，
+   内容以等量内边距补偿；has-detail 侧栏模式不外扩（侧栏列表本身贴列边） */
+.modal-modes-details::details-content{margin-right:-24px;padding-right:24px}
+.modal-dialog.has-detail .modal-modes-details::details-content{margin-right:0;padding-right:0}
+.modal-modes-details>.modal-modes-grid{flex:1;min-height:0}
 .modal-modes-details>summary{display:none}
 /* 手机端胜率 tab 用的卡牌同款胜率 UI 挂载点：PC 默认隐藏，≤768px 媒体块内显示 */
 .modal-card-winrate{display:none}
-.modal-scroll{
+/* 滚动条样式唯一来源：技能 tab 与胜率 tab 的 details 匿名滚动层共用同一组规则，
+   改色/改宽只需改这里（老引擎不识别 ::details-content 时整组规则失效，
+   滚动条退化为默认样式，功能不受影响） */
+.modal-scroll,.modal-modes-details::details-content{
   scrollbar-width:thin;
   scrollbar-color:rgba(124,108,255,.4) transparent;
 }
-.modal-scroll::-webkit-scrollbar{width:6px;height:6px}
-.modal-scroll::-webkit-scrollbar-thumb{background:rgba(124,108,255,.42);border-radius:999px}
-.modal-scroll::-webkit-scrollbar-track{background:transparent}
+.modal-scroll::-webkit-scrollbar,.modal-modes-details::details-content::-webkit-scrollbar{width:6px;height:6px}
+.modal-scroll::-webkit-scrollbar-thumb,.modal-modes-details::details-content::-webkit-scrollbar-thumb{background:rgba(124,108,255,.42);border-radius:999px}
+.modal-scroll::-webkit-scrollbar-track,.modal-modes-details::details-content::-webkit-scrollbar-track{background:transparent}
 .mode-block{
   padding:10px 12px;border-radius:14px;
   border:1px solid rgba(148,170,255,.16);
@@ -661,6 +676,7 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted-2);f
   .modal-header,.modal-content-grid,.modal-dialog.has-detail .modal-content-grid{
     padding-left:20px;padding-right:20px;
   }
+  .modal-modes-details::details-content{margin-right:-20px;padding-right:20px}
   .modal-dialog.has-detail .modal-content-grid{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
 }
 @media (max-width:768px),(max-height:500px){
@@ -681,12 +697,15 @@ footer{max-width:1280px;margin:0 auto;padding:0 24px 40px;color:var(--muted-2);f
   .modal-inner-wrap{height:100%;min-height:0;max-height:none;border-radius:0}
   .modal-close{width:44px;height:44px;font-size:26px;top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px))}
   .modal-hero-bg{display:none}
-  .modal-content-grid,.modal-dialog.has-detail .modal-content-grid{grid-template-columns:1fr}
+  .modal-content-grid,.modal-dialog.has-detail .modal-content-grid{grid-template-columns:1fr;grid-template-rows:auto;overflow-y:auto}
   .modal-modes-grid{grid-template-columns:1fr}
   /* 趋势面板：解锁为覆盖整个弹窗的全屏层（锚定 position:relative 的 .modal-inner-wrap，
      自带标题与关闭按钮；PC 端仍走 380px+1fr 双栏内嵌布局） */
   .modal-dialog.has-detail .trend-panel{position:absolute;inset:0;z-index:20;border-radius:0}
   .modal-card-winrate{display:block}
+  /* details 恢复为实体盒（桌面端 display:contents 用于还原滚动正常的直挂布局），
+     摘要行成为展开/收起入口 */
+  .modal-modes-details{display:block}
   /* 「各模式完整榜单明细」披露块：摘要行成为展开/收起入口 */
   .modal-modes-details>summary{display:flex;align-items:center;min-height:44px;padding:10px 2px;font-size:13.5px;font-weight:700;color:var(--text);cursor:pointer;list-style:none}
   .modal-modes-details>summary::-webkit-details-marker{display:none}
