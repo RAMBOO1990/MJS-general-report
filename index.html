@@ -2117,7 +2117,7 @@ var TOTAL_GENERALS = 207;
 var COMPREHENSIVE_METHODS = {"weighted_avg": "平均胜率：三种模式（2v2、军八、兵临城下）各占1/3再取平均", "borda": "Borda计数：按各榜单名次积分的加权总和", "min_max": "Min-Max评分：胜率归一化后加权总和", "pca": "PCA主成分：通过主成分分析提取多维胜率的第一主成分作为综合得分"};
 
 // 手机端判断与提示 toast：定义在 IIFE 之外成为全局，供本文件各 script 块（如 selectBoard）直接调用
-var MOBILE_NOTICES = {"trend_chart": "请使用PC查看历史折线图（不方便小屏幕展示）", "analysis_panel": "请使用PC查看数据分析（含折线图、直方图，不方便小屏幕展示）"};
+var MOBILE_NOTICES = {"trend_chart": "请使用PC查看历史折线图", "analysis_panel": "请使用PC查看数据分析（含折线图、直方图）"};
 
 function isMobileView() {
   return window.matchMedia('(max-width: 768px), (max-height: 500px)').matches;
@@ -2689,13 +2689,13 @@ function renderTrendCharts(general) {
 
   var html = '';
   if (t.items.length === 0) {
-    html = '<div class="no-data" style="padding:30px 0;text-align:center;color:var(--muted)">暂无历史趋势数据</div>';
+    html = '<div class="no-data" style="padding:30px 0;text-align:center;color:var(--muted)">暂无历史数据</div>';
   } else {
     var hasRate = t.items.some(function(d) { return d.rate !== null; });
     var hasRank = t.items.some(function(d) { return d.rank !== null; });
     var boxes = [];
-    if (hasRank) boxes.push({ metric: 'rank', title: '排名变化趋势（越往上排名越高）' });
-    if (hasRate) boxes.push({ metric: 'rate', title: '胜率变化趋势 (%)' });
+    if (hasRank) boxes.push({ metric: 'rank', title: '排名变化' });
+    if (hasRate) boxes.push({ metric: 'rate', title: '胜率变化 (%)' });
     html = boxes.map(function(b) {
       return '<div class="large-chart-box" data-metric="' + b.metric + '"><div class="large-chart-title">' + b.title + '</div><div class="large-chart-slot"></div></div>';
     }).join('');
